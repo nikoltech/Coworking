@@ -8,9 +8,9 @@ namespace Coworking.Application.Features.Bookings.Commands.Create;
 /// Start < End && not in past
 /// 
 /// </summary>
-public class CreateBookingValidator : AbstractValidator<CreateBookingCommand>
+public class CreateBookingCommandValidator : AbstractValidator<CreateBookingCommand>
 {
-    public CreateBookingValidator()
+    public CreateBookingCommandValidator()
     {
         RuleFor(x => x.DeskId).GreaterThan(0);
 

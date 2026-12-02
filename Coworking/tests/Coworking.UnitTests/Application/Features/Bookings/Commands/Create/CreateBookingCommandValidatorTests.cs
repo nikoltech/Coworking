@@ -3,12 +3,12 @@ using Coworking.Domain.Constants;
 
 namespace Coworking.UnitTests.Application.Features.Bookings.Commands.Create;
 
-public class CreateBookingValidatorTests
+public class CreateBookingCommandValidatorTests
 {
     private static readonly DateTimeOffset Start =
         new(DateTimeOffset.UtcNow.Date.AddDays(1).AddHours(10), TimeSpan.Zero);
 
-    private readonly CreateBookingValidator _validator = new();
+    private readonly CreateBookingCommandValidator _validator = new();
 
     [Fact]
     public void Duration_AtTheLimit_IsValid()
