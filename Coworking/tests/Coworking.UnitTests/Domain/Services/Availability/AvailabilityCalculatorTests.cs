@@ -7,7 +7,7 @@ public class AvailabilityCalculatorTests
 {
     private static readonly TimeZoneInfo Utc = TimeZoneInfo.Utc;
     private static readonly TimeZoneInfo Kyiv = TimeZoneInfo.FindSystemTimeZoneById("Europe/Kyiv");
-    private static readonly TimeZoneInfo Havana = TimeZoneInfo.FindSystemTimeZoneById("America/Havana");
+    private static readonly TimeZoneInfo Azores = TimeZoneInfo.FindSystemTimeZoneById("Atlantic/Azores");
 
     private static readonly IAvailabilityCalculator Calculator = new AvailabilityCalculator();
 
@@ -435,14 +435,14 @@ public class AvailabilityCalculatorTests
         Assert.Equal(summerOffset, booked.End.Offset);
     }
 
-    // Havana switches at 00:00, so local midnight does not exist on the transition day.
+    // Azores follow the EU rule (01:00 UTC) at UTC-1, so local midnight does not exist on the transition day.
     [Fact]
     public void ZoneTransitioningAtMidnight_ResolvesWithoutThrowing()
     {
-        var date = new DateOnly(2027, 3, 14);
+        var date = new DateOnly(2027, 3, 28);
         var midnight = new TimeOnly(0, 0);
 
-        var intervals = Calculate(date, date, midnight, midnight, Havana, []);
+        var intervals = Calculate(date, date, midnight, midnight, Azores, []);
 
         var interval = Assert.Single(intervals);
         Assert.Equal(TimeSpan.FromHours(23), interval.End - interval.Start);
