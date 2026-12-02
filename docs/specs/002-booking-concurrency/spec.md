@@ -61,11 +61,11 @@ database, schema from `EnsureCreated`. Two key scenarios: with the real coordina
 |---|---|
 | C1, C2 | `ConcurrentBookingTests.OverlappingRequests_WithCoordinator_LeaveExactlyOneWinner`, `OverlappingRequests_WithoutCoordinator_LeaveExactlyOneWinner` |
 | C3 | `PipelineOrderTests.TransactionConflictRetryBehavior_IsRegisteredLast` |
-| C4 | `PostgresConflictDetectorTests.WrappedSerializationConflict_IsTransient`; `TransactionConflictRetryBehaviorTests.TransientFailure_IsRetriedAndSucceeds`, `NonTransientFailure_IsNotRetried`; `RetryPathTests.SerializationFailureAtCommit_IsRetriedAndTheBookingIsCreated` |
+| C4 | `PostgresConflictDetectorTests.WrappedSerializationConflict_IsTransient`; `TransactionConflictRetryBehaviorTests.TransientFailure_IsRetriedAndSucceeds`, `NonTransientFailure_IsNotRetried`; `TransactionConflictRetryTests.SerializationFailureAtCommit_IsRetriedAndTheBookingIsCreated` |
 | C5 | `TransactionConflictRetryBehaviorTests.TransientFailure_IsRetriedAndSucceeds`, `NonTransientFailure_IsNotRetried` |
 | C6 | `PostgresConflictDetectorTests.SerializationConflicts_AreTransient` |
-| C7 | `RetryPathTests.RetriesExhausted_Returns503WithRetryAfter` |
-| C8 | `BookingAccessCoordinatorTests` (all); `BookingAccessCoordinatorQueueTests.Queue_ServesOverlappingRequestsOneByOne`, `Request_IsCheckedAgainstHoldersOnly_NotAgainstWaiters` |
-| C9, Q5 | `BookingAccessCoordinatorQueueTests.BudgetRunsOut_ThrowsServiceBusy_AndDoesNotHoldBackOthers` |
-| C10 | `BookingAccessCoordinatorQueueTests.Budget_CoversTheWholeRequest_NotEachWait`, `BudgetRunsOut_ThrowsServiceBusy_AndDoesNotHoldBackOthers` |
-| C11 | `BookingAccessCoordinatorQueueTests.Cleanup_ReleasesLeaseExactlyAtItsLifetime`, `Cleanup_ExpiredLeaseReleasedLater_DoesNotFreeItsSuccessor` |
+| C7 | `TransactionConflictRetryTests.RetriesExhausted_Returns503WithRetryAfter` |
+| C8 | `InMemoryBookingAccessCoordinatorLaneTests` (all); `InMemoryBookingAccessCoordinatorQueueTests.Queue_ServesOverlappingRequestsOneByOne`, `Request_IsCheckedAgainstHoldersOnly_NotAgainstWaiters` |
+| C9, Q5 | `InMemoryBookingAccessCoordinatorQueueTests.BudgetRunsOut_ThrowsServiceBusy_AndDoesNotHoldBackOthers` |
+| C10 | `InMemoryBookingAccessCoordinatorQueueTests.Budget_CoversTheWholeRequest_NotEachWait`, `BudgetRunsOut_ThrowsServiceBusy_AndDoesNotHoldBackOthers` |
+| C11 | `InMemoryBookingAccessCoordinatorQueueTests.Cleanup_ReleasesLeaseExactlyAtItsLifetime`, `Cleanup_ExpiredLeaseReleasedLater_DoesNotFreeItsSuccessor` |

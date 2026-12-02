@@ -11,7 +11,7 @@ namespace Coworking.IntegrationTests.Api.Bookings;
 /// The access code is generated on save, so version 7 is proven where it is produced: through the
 /// API, through the context, and against the database, which refuses any other version.
 /// </summary>
-public class AccessCodeTests
+public class BookingAccessCodeTests
 {
     private const string Database = "coworking_tests_access_code";
 

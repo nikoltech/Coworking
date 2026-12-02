@@ -8,7 +8,7 @@ namespace Coworking.UnitTests.Infrastructure.Synchronization.InMemory;
 /// Queueing, waiting budget and lease expiry. Time is fake, so timeouts and expiry need no real
 /// waiting; a short real pause is only used to let woken waiters settle before asserting.
 /// </summary>
-public class BookingAccessCoordinatorQueueTests
+public class InMemoryBookingAccessCoordinatorQueueTests
 {
     private static readonly DateTimeOffset Ten = new(2026, 6, 1, 10, 0, 0, TimeSpan.Zero);
 
@@ -24,7 +24,7 @@ public class BookingAccessCoordinatorQueueTests
     private readonly FakeTimeProvider _time = new();
     private readonly InMemoryBookingAccessCoordinator _coordinator;
 
-    public BookingAccessCoordinatorQueueTests() => _coordinator = new(_time);
+    public InMemoryBookingAccessCoordinatorQueueTests() => _coordinator = new(_time);
 
     [Theory(Timeout = TestTimeout)]
     [InlineData(5)]

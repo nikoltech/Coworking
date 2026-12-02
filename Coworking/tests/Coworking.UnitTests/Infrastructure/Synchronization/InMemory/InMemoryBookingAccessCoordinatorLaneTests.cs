@@ -6,7 +6,7 @@ namespace Coworking.UnitTests.Infrastructure.Synchronization.InMemory;
 /// Guards the per-desk lane split: desks must stay independent, and a desk must still
 /// serialize overlapping ranges within itself.
 /// </summary>
-public class BookingAccessCoordinatorTests
+public class InMemoryBookingAccessCoordinatorLaneTests
 {
     private static readonly DateTimeOffset Start = new(2026, 6, 1, 10, 0, 0, TimeSpan.Zero);
     private static readonly DateTimeOffset End = Start.AddHours(1);

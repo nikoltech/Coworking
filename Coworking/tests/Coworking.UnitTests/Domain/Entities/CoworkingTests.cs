@@ -7,7 +7,7 @@ namespace Coworking.UnitTests.Domain.Entities;
 /// The factories must not build a coworking WorkingSchedule would then reject. Bad arguments stay
 /// ArgumentException: the caller got them wrong, and the parameter name says which one.
 /// </summary>
-public class CoworkingFactoryTests
+public class CoworkingTests
 {
     private static readonly TimeOnly Nine = new(9, 0);
     private static readonly TimeOnly Eighteen = new(18, 0);

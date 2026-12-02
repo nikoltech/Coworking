@@ -12,7 +12,7 @@ namespace Coworking.IntegrationTests.Api.Bookings;
 /// PostgresConflictDetector, replayed against a rolled-back transaction. Unit tests cover the
 /// policy with a stubbed detector; this covers the wiring around it.
 /// </summary>
-public class RetryPathTests
+public class TransactionConflictRetryTests
 {
     private const string Database = "coworking_tests_retry";
 

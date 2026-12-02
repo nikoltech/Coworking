@@ -10,7 +10,7 @@ namespace Coworking.UnitTests.Infrastructure.Services.Email.Senders;
 /// What the sender throws is what ConsumerPipelines retries on. These drifted apart once, and
 /// no email failure was retried at all.
 /// </summary>
-public class EmailFailureTranslationTests
+public class SmtpEmailSenderTests
 {
     private const string Recipient = "guest@example.com";
 
